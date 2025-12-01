@@ -1,0 +1,36 @@
+/* /css/ficha-tabs.css */
+
+/* Estilo do container vertical (definido em ficha-layout.css) */
+.side-tabs {
+    /* Layout já está definido como flex-direction: column */
+}
+
+.side-tab {
+    background: transparent;
+    border: none;
+    padding: 15px 10px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.side-tab:hover {
+    background: var(--panel-alt);
+    color: var(--text);
+}
+
+.side-tab.active {
+    background: var(--panel-alt);
+    color: var(--primary);
+    font-weight: 700;
+    border-left: 3px solid var(--primary);
+}
+
+/* Campos de descrição e outros grandes blocos de texto */
+.side-pane textarea {
+    min-height: 400px;
+}

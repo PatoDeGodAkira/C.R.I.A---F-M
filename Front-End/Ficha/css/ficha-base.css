@@ -1,0 +1,86 @@
+/* /css/ficha-base.css */
+
+:root {
+  /* Cores, C.R.I.S. / JJK Theme */
+  --bg: #0d0e10;
+  --panel: #16181d;
+  --panel-alt: #0f1115;
+  --line: #2a2f39;
+  --text: #eaeef3;
+  --muted: #9aa0a6;
+  --primary: #b71c1c; /* O vermelho principal do JJK */
+  --purple: #8e24aa;
+  --chip: #7c3aed;
+  --save: #107c10; /* Verde para salvar */
+  
+  /* Cores de Barras */
+  --bar-vida: #c62828; /* Vermelho Escuro */
+  --bar-san: #8e24aa; /* Roxo Escuro */
+  --bar-ene: #e65100; /* Laranja Escuro */
+}
+
+/* Base */
+* {
+  box-sizing: border-box; 
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 Inter, system-ui, Segoe UI, Roboto; 
+}
+
+/* INPUTS and SELECTS */
+input:not([type="checkbox"]):not([type="radio"]), 
+select, 
+textarea {
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.8em;
+  display: block;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+/* UTILITIES */
+.muted {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.hidden {
+  display: none !important;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.placeholder {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}

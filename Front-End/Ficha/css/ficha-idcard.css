@@ -1,0 +1,48 @@
+/* /css/ficha-idcard.css */
+
+.id-card {
+  display: flex;
+  gap: 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+/* Foto do Personagem (Portrait) - Lado Esquerdo do ID Card */
+.portrait-wrap {
+  flex-shrink: 0; /* Não permite que o container da imagem encolha */
+  width: 100px; /* Tamanho Fixo para a Foto (Menor) */
+}
+
+.portrait-container {
+  display: block;
+  width: 100px;
+  height: 100px;
+  border: 3px solid var(--primary); /* Borda JJK */
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.portrait-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--panel-alt); /* Cor de fundo quando não há imagem */
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Campos de Texto (Lado Direito do ID Card) */
+.id-fields {
+  flex-grow: 1;
+}
+
+.id-fields input,
+.id-fields select {
+  margin-bottom: 10px;
+}

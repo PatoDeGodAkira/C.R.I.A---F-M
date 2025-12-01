@@ -1,0 +1,82 @@
+/* /css/ficha-topbar.css */
+
+/* Topbar deve ser o mesmo que o .navbar do list.css */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 20px; /* Define a altura do Topbar */
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-alt);
+    position: sticky; /* Mantém ele no topo ao rolar */
+    top: 0;
+    z-index: 100;
+}
+
+.topbar .logo {
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.topbar .logo img {
+    height: 30px; /* Ajusta o tamanho da sua imagem de logo */
+}
+
+.topbar nav {
+    flex-grow: 1; /* Permite que a navegação ocupe o espaço */
+}
+
+.topbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 14px 6px;
+    position: relative;
+}
+
+.topbar nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #d32f2f, #ef5350); 
+}
+
+.topbar .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar .actions .btn {
+    padding: 6px 10px;
+    font-size: 0.9em;
+}
+
+.topbar .actions .icon {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.topbar .actions .icon:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.topbar .actions .avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    object-fit: cover;
+}

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Ficha – C.R.I.S style</title>
+    <link rel="stylesheet" href="css/ficha-base.css">
+    <link rel="stylesheet" href="css/ficha-topbar.css">
+    <link rel="stylesheet" href="css/ficha-layout.css">
+    <link rel="stylesheet" href="css/ficha-idcard.css">
+    <link rel="stylesheet" href="css/ficha-attrs.css">
+    <link rel="stylesheet" href="css/ficha-bars.css">
+    <link rel="stylesheet" href="css/ficha-defesa.css">
+    <link rel="stylesheet" href="css/ficha-tabs.css">
+    <link rel="stylesheet" href="css/ficha-components.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+    <div class="logo"><img src="../assets/logo.png" alt="logo"/></div>
+    <nav class="nav">
+        <a href="/inicio">Início</a>
+        <a href="/ficha" class="active">Fichas</a>
+        <a href="#">Maldições</a>
+        <a href="#">Biblioteca</a>
+        <a href="#">Configurações</a>
+    </nav>
+    <div class="actions">
+        <button class="btn ghost">Personalização</button>
+        <button class="icon"><i class='bx bx-share-alt'></i></button>
+        <button class="icon"><i class='bx bx-cog'></i></button>
+        <img class="avatar" src="../assets/sample-avatars.png" alt="">
+    </div>
+</header>
+
+<main class="sheet">
+    <aside class="left">
+        <div class="id-card">
+            <div class="portrait-wrap">
+                <label id ="portraitInput" class="portrait-container">
+                    <div class="portrait-inner">
+                        <img src="../assets/sample-avatars.png" alt="Portrait Padrão" class="portrait-image">
+                    </div>
+                </label>
+                <input type="file" id="fichaImage" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="id-fields">
+                <label>PERSONAGEM</label>
+                <input id="nomePersonagem" placeholder="Digite o nome do personagem">
+
+                <label>JOGADOR</label>
+                <input id="nomeJogador" placeholder="Seu nome / nick">
+
+                <div class="grid2">
+                    <div>
+                        <label>ORIGEM</label>
+                        <select id="origem">
+                            <option value="">— selecione —</option>
+                            <option>Inato</option>
+                            <option>Herdado</option>
+                            <option>Derivado</option>
+                            <option>Restringido</option>
+                            <option>Feto Amaldiçoado Híbrido</option>
+                            <option>Sem Técnica</option>
+                            <option>Corpo Amaldiçoado Mutante</option>
+                            <option>Outro…</option>
+                        </select>
+                    </div>
+                    <div id="origemOutroWrap" class="hidden">
+                        <label>Qual origem?</label>
+                        <input id="origemOutro" placeholder="Descreva a origem">
+                    </div>
+                </div>
+
+                <div id="herdadoWrap" class="hidden">
+                    <div class="grid2">
+                        <div>
+                            <label>HERDADO — CLÃ</label>
+                            <select id="origemHerdado">
+                                <option value="">— selecione —</option>
+                                <option>Clã Gojo</option>
+                                <option>Clã Inumaki</option>
+                                <option>Clã Kamo</option>
+                                <option>Clã Zenin</option>
+                                <option>Outro…</option>
+                            </select>
+                        </div>
+                        <div id="herdadoOutroWrap" class="hidden">
+                            <label>Qual clã?</label>
+                            <input id="herdadoOutro" placeholder="Informe o clã">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid2">
+                    <div>
+                        <label>CLASSE</label>
+                        <select id="classe">
+                            <option value="">— selecione —</option>
+                            <option>Lutador</option>
+                            <option>Especialista em Combate</option>
+                            <option>Especialista em Tecnica</option>
+                            <option>Controlador</option>
+                            <option>Suporte</option>
+                            <option>Restringido</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>MULTICLASSE</label>
+                        <select id="multiclasse">
+                            <option value="">— nenhuma —</option>
+                            <option>Lutador</option>
+                            <option>Especialista em Combate</option>
+                            <option>Especialista em Tecnica</option>
+                            <option>Controlador</option>
+                            <option>Suporte</option>
+                            <option>Restringido</option>
+                        </select>
+                    </div>
+                </div>
+                <small class="muted" id="classeHint"></small>
+            </div>
+        </div>
+
+        <div class="attr-wheel">
+            <div class="ring">
+                <div class="orb orb-top">
+                    <span id="modFOR">+0</span><small>FOR</small>
+                    <input type="number" id="attrFOR" value="10" min="1">
+                </div>
+                <div class="orb orb-left">
+                    <span id="modDES">+0</span><small>DES</small>
+                    <input type="number" id="attrDES" value="10" min="1">
+                </div>
+                <div class="orb orb-right">
+                    <span id="modCOST">+0</span><small>COST</small>
+                    <input type="number" id="attrCOST" value="10" min="1">
+                </div>
+                <div class="orb orb-bl">
+                    <span id="modINT">+0</span><small>INT</small>
+                    <input type="number" id="attrINT" value="10" min="1">
+                </div>
+                <div class="orb orb-br">
+                    <span id="modPRE">+0</span><small>PRE</small>
+                    <input type="number" id="attrPRE" value="10" min="1">
+                </div>
+            </div>
+            <img class="banner" src="../assets/_image.webp" alt="">
+        </div>
+
+        <div class="level-line">
+            <div class="grid3">
+                <div>
+                    <label>LEVEL</label>
+                    <input type="number" id="level" min="0" max="20" value="1">
+                </div>
+                <div>
+                    <label>Movimento (m)</label>
+                    <input type="number" id="moveM" min="0" step="0.5" value="9">
+                </div>
+                <div>
+                    <label>Quadrados (q)</label>
+                    <input type="number" id="moveQ" min="0" value="6">
+                </div>
+            </div>
+            <small class="muted">q = ⌊ metros / 1,5 ⌋ (auto)</small>
+        </div>
+
+        <div class="bars">
+            <div class="bar red">
+                <span>VIDA</span>
+                <div class="pair">
+                    <input type="number" id="vidaAtual" value="13"><b>/</b>
+                    <input type="number" id="vidaMax" value="13">
+                </div>
+                <button class="btn small roll-hp-btn"><i class='bx bx-dice-6'></i> Rolagem de Vida</button>
+            </div>
+            <div class="bar purple">
+                <span>SANIDADE</span>
+                <div class="pair">
+                    <input type="number" id="sanAtual" value="100"><b>/</b>
+                    <input type="number" id="sanMax" value="100">
+                </div>
+            </div>
+            <div class="bar orange">
+                <span>ENERGIA AMALDIÇOADA</span>
+                <div class="pair">
+                    <input type="number" id="eneAtual" value="0"><b>/</b>
+                    <input type="number" id="eneMax" value="0">
+                </div>
+                <div class="radio-group int-pre-radio-group">
+                    <input type="radio" id="intRadio" name="energia_attr" value="int">
+                    <label for="intRadio">INT</label>
+                    <input type="radio" id="preRadio" name="energia_attr" value="pre">
+                    <label for="preRadio">PRE</label>
+                </div>
+            </div>
+            <div class="bar teal">
+                <span>OUTRA ESTATÍSTICA</span>
+                <div class="pair">
+                    <input type="text" id="extraNome" placeholder="nome">
+                    <input type="number" id="extraValor" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="defesa">
+            <div class="shield">
+                <b id="caTotal">11</b>
+                <small>CA</small>
+            </div>
+            <div class="def-meta">
+                <div class="grid3">
+                    <div><small>Base</small><b>10</b></div>
+                    <div><small>+ DES</small><b id="caDes">0</b></div>
+                    <div>
+                        <label class="tiny">+ Outros</label>
+                        <input type="number" id="caOutros" value="1">
+                    </div>
+                </div>
+                <small class="muted">CA = 10 + mod DES + outros (auto)</small>
+            </div>
+        </div>
+
+        <div class="tags">
+            <div>
+                <small>PROTEÇÕES</small>
+                <textarea id="protecao" rows="2" placeholder="Digite aqui…"></textarea>
+            </div>
+            <div>
+                <small>RESISTÊNCIAS</small>
+                <textarea id="resistencias" rows="2" placeholder="Digite aqui…"></textarea>
+            </div>
+            <div>
+                <small>PROFICIÊNCIAS</small>
+                <textarea id="proficiencias" rows="2" placeholder="Digite aqui…"></textarea>
+            </div>
+        </div>
+
+<button class="btn save" id="btnSalvar"><i class='bx bx-save'></i> Salvar Ficha</button>    </aside>
+
+
+    <section class="right">
+        
+        <nav class="content-tabs">
+            <button class="tab-btn active" data-pane="combate">COMBATE</button> 
+            <button class="tab-btn" data-pane="habilidades">HABILIDADES</button>
+            <button class="tab-btn" data-pane="rituais">RITUAIS</button>
+            <button class="tab-btn" data-pane="inventario">INVENTÁRIO</button>
+            <button class="tab-btn" data-pane="descricao">DESCRIÇÃO</button>
+        </nav>
+
+        
+        <div class="content-main-grid">
+            
+            <div class="pericias-panel">
+                <h3>Perícias</h3>
+                <div class="pericia-controls">
+                    <label>Nível atual: <input type="number" id="levelPericia" min="0" max="20" value="1"></label>
+                    <label>Metade do nível: <input type="number" id="halfLevelDisplay" value="0" disabled></label>
+                    <label>Bônus de treino: <input type="number" id="trainBonusDisplay" value="2" disabled></label>
+                    <label>Rolagem (qtd d20): <input type="number" id="diceCountPericia" value="1" min="1"></label>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PERÍCIA</th><th>ATR</th><th>Total</th><th>Treino</th><th>Outros</th><th>Rolar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblPericias">
+                        <tr data-pericia="Acrobacia">
+                            <td>Acrobacia</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Acrobacia">+0</td>
+                            <td><input type="checkbox" id="perTreino-Acrobacia" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Acrobacia" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Acrobacia"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Artes Marciais">
+                            <td>Artes Marciais</td>
+                            <td>FOR</td>
+                            <td class="pericia-total" id="perTotal-Artes Marciais">+0</td>
+                            <td><input type="checkbox" id="perTreino-Artes Marciais" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Artes Marciais" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Artes Marciais"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Atualidades">
+                            <td>Atualidades</td>
+                            <td>INT</td>
+                            <td class="pericia-total" id="perTotal-Atualidades">+0</td>
+                            <td><input type="checkbox" id="perTreino-Atualidades" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Atualidades" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Atualidades"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Ciências">
+                            <td>Ciências</td>
+                            <td>INT</td>
+                            <td class="pericia-total" id="perTotal-Ciências">+0</td>
+                            <td><input type="checkbox" id="perTreino-Ciências" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Ciências" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Ciências"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Diplomacia">
+                            <td>Diplomacia</td>
+                            <td>PRE</td>
+                            <td class="pericia-total" id="perTotal-Diplomacia">+0</td>
+                            <td><input type="checkbox" id="perTreino-Diplomacia" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Diplomacia" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Diplomacia"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Enganação">
+                            <td>Enganação</td>
+                            <td>PRE</td>
+                            <td class="pericia-total" id="perTotal-Enganação">+0</td>
+                            <td><input type="checkbox" id="perTreino-Enganação" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Enganação" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Enganação"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Furtividade">
+                            <td>Furtividade</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Furtividade">+0</td>
+                            <td><input type="checkbox" id="perTreino-Furtividade" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Furtividade" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Furtividade"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Iniciativa">
+                            <td>Iniciativa</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Iniciativa">+0</td>
+                            <td><input type="checkbox" id="perTreino-Iniciativa" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Iniciativa" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Iniciativa"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Intuição">
+                            <td>Intuição</td>
+                            <td>PRE</td>
+                            <td class="pericia-total" id="perTotal-Intuição">+0</td>
+                            <td><input type="checkbox" id="perTreino-Intuição" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Intuição" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Intuição"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Investigação">
+                            <td>Investigação</td>
+                            <td>INT</td>
+                            <td class="pericia-total" id="perTotal-Investigação">+0</td>
+                            <td><input type="checkbox" id="perTreino-Investigação" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Investigação" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Investigação"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Luta">
+                            <td>Luta</td>
+                            <td>FOR</td>
+                            <td class="pericia-total" id="perTotal-Luta">+0</td>
+                            <td><input type="checkbox" id="perTreino-Luta" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Luta" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Luta"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Medicina">
+                            <td>Medicina</td>
+                            <td>INT</td>
+                            <td class="pericia-total" id="perTotal-Medicina">+0</td>
+                            <td><input type="checkbox" id="perTreino-Medicina" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Medicina" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Medicina"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Ocultismo">
+                            <td>Ocultismo</td>
+                            <td>INT</td>
+                            <td class="pericia-total" id="perTotal-Ocultismo">+0</td>
+                            <td><input type="checkbox" id="perTreino-Ocultismo" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Ocultismo" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Ocultismo"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Percepção">
+                            <td>Percepção</td>
+                            <td>PRE</td>
+                            <td class="pericia-total" id="perTotal-Percepção">+0</td>
+                            <td><input type="checkbox" id="perTreino-Percepção" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Percepção" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Percepção"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Pilotagem">
+                            <td>Pilotagem</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Pilotagem">+0</td>
+                            <td><input type="checkbox" id="perTreino-Pilotagem" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Pilotagem" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Pilotagem"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Pontaria">
+                            <td>Pontaria</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Pontaria">+0</td>
+                            <td><input type="checkbox" id="perTreino-Pontaria" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Pontaria" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Pontaria"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Reflexos">
+                            <td>Reflexos</td>
+                            <td>DES</td>
+                            <td class="pericia-total" id="perTotal-Reflexos">+0</td>
+                            <td><input type="checkbox" id="perTreino-Reflexos" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Reflexos" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Reflexos"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Sobrevivência">
+                            <td>Sobrevivência</td>
+                            <td>COST</td>
+                            <td class="pericia-total" id="perTotal-Sobrevivência">+0</td>
+                            <td><input type="checkbox" id="perTreino-Sobrevivência" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Sobrevivência" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Sobrevivência"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        <tr data-pericia="Vontade">
+                            <td>Vontade</td>
+                            <td>PRE</td>
+                            <td class="pericia-total" id="perTotal-Vontade">+0</td>
+                            <td><input type="checkbox" id="perTreino-Vontade" class="pericia-treino"></td>
+                            <td><input type="number" id="perOutros-Vontade" class="pericia-outros" value="0" min="0"></td>
+                            <td><button class="roll-pericia" data-pericia="Vontade"><i class='bx bx-dice-6'></i></button></td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+
+            
+            <div class="tab-panes-container">
+                
+                <div class="content-pane active" id="pane-combate">
+                    <div class="combat-controls">
+                        <input id="diceExpr" placeholder="Rolar dados" value="1d20">
+                        <button class="btn btn-primary" id="btnNovoAtk"><i class='bx bx-target-lock'></i> Novo Ataque</button>
+                    </div>
+                    <div class="attacks" id="attacksList">
+                        <div class="placeholder">Você ainda não possui ataques</div>
+                    </div>
+                </div>
+
+                <div class="content-pane" id="pane-habilidades">
+                    <div class="placeholder">Sem habilidades</div>
+                </div>
+
+                <div class="content-pane" id="pane-rituais">
+                    <div class="placeholder">Sem rituais (feitiços)</div>
+                </div>
+
+                <div class="content-pane" id="pane-inventario">
+                    <div class="placeholder">Sem itens</div>
+                </div>
+
+                <div class="content-pane" id="pane-descricao">
+                    <textarea id="descricaoTxt" rows="10" placeholder="Descrição do personagem…"></textarea>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="toast"></div>
+
+<div id="kokusenOverlay" class="overlay hidden">
+    <div class="black"></div>
+    <div class="gif-wrap">
+        <img src="../assets/gif_kokusen.webp" alt="kokusen">
+        <div class="crit-label">VOCÊ TIROU 20!</div>
+    </div>
+</div>
+
+<script type="module" src="js/ficha.js"></script>
+</body>
+</html>

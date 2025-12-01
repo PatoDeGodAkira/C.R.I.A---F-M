@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #060606;
+  color: #ddd;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #000000;
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  color: #b20000;
+}
+
+.navbar .logo img {
+  width: 95px;
+  height: 45px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.navbar ul li a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #b20000;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-carousel {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.hero-slide.active {
+  opacity: 0.6;
+}
+
+.hero-text {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  font-size: 90px;
+  font-family: 'Orbitron', sans-serif;
+  color: #b20000;
+}
+
+.hero-text p {
+  color: white;
+  font-size: 20px;
+}
+
+/* Efeitos de brilho */
+.gojo {
+  text-shadow: 0 0 30px #00a2ff, 0 0 40px #00a2ff, 0 0 50px #00a2ff, 0 0 60px #00a2ff, 0 0 70px #00a2ff;
+}
+
+.sukuna {
+  text-shadow: 0 0 30px #ff0000, 0 0 40px #ff0000, 0 0 50px #ff0000, 0 0 60px #ff0000, 0 0 70px #ff0000;
+}
+
+/* CARROSSEL DE LIVROS */
+.carousel-section {
+  margin: 60px auto;
+  text-align: center;
+}
+
+.carousel-section h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.carousel-container {
+  overflow: hidden;
+  width: 90%;
+  max-width: 1200px; 
+  margin: 20px auto;
+  background-color: #111;
+  padding: 20px 0;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+.carousel-track {
+  display: flex;
+  animation: scroll-left 50s linear infinite;
+  width: max-content;
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  margin: 0 15px;
+  text-align: center;
+  width: 250px;
+  background: #000;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #b20000;
+  box-shadow: 0 0 15px rgba(178,0,0,0.5);
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.carousel-item:hover {
+  opacity: 1;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s;
+}
+
+.carousel-item img:hover {
+  transform: scale(1.05);
+}
+
+.carousel-item p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #b20000;
+  font-size: 1em;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* TIMELINE */
+.timeline {
+  width: 80%;
+  margin: 80px auto;
+}
+
+.timeline-item {
+  width: 45%;
+  padding: 20px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 10px;
+  margin-bottom: 50px;
+  box-shadow: 0 0 15px rgba(178,0,0,0.3);
+}
+
+.timeline-item h3 {
+  color: #b20000;
+  margin-bottom: 10px;
+}
+
+.timeline-item.right {
+  margin-left: auto;
+}
+
+.timeline-item.left {
+  margin-right: auto;
+}
+
+/* IMAGE BANNERS */
+.image-banner {
+  width: 100%;
+  margin: 60px 0;
+}
+
+.image-banner img {
+  width: 100%;
+  display: block;
+  border-radius: 5px;
+  filter: brightness(0.8);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #0a0a0a;
+  border-top: 1px solid #222;
+  color: #777;
+}
+
+/* --- CONFIGURAÇÃO DO BACKGROUND DE BLOBS --- */
+
+.blob-background {
+    position: fixed; /* Fixa o background para não rolar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Manda o background para trás de todo o conteúdo */
+    overflow: hidden; /* Garante que as manchas não vazem para fora da tela */
+    filter: blur(100px); /* Aplica um forte desfoque em tudo dentro deste container */
+    opacity: 0.3; /* Ajusta a transparência para ser sutil, ajuste se preferir mais intenso */
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%; /* Torna-os círculos */
+    opacity: 0.9;
+}
+
+/* Mancha 1: Vermelho Principal (JJK) */
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #b20000 0%, #330000 60%, transparent 100%); /* Vermelho forte */
+    top: 10%;
+    left: 10%;
+    animation: move-blob-1 35s infinite alternate; /* Animação lenta e suave */
+}
+
+/* Mancha 2: Vermelho Secundário ou Escuro */
+.blob-2 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, #ff4500 0%, #440000 50%, transparent 100%); /* Laranja/Vermelho com mais sombra */
+    bottom: 20%;
+    right: 15%;
+    animation: move-blob-2 45s infinite alternate; /* Animação ainda mais lenta */
+}
+
+/* --- KEYFRAMES (ANIMAÇÃO) --- */
+
+/* Movimento da Mancha 1: Mais vertical */
+@keyframes move-blob-1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(20vw, 30vh) scale(1.1);
+    }
+    66% {
+        transform: translate(-10vw, -10vh) scale(0.9);
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+/* Movimento da Mancha 2: Mais horizontal */
+@keyframes move-blob-2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    40% {
+        transform: translate(-15vw, 10vh) scale(0.95);
+    }
+    80% {
+        transform: translate(10vw, -20vh) scale(1.05);
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}

@@ -1,0 +1,233 @@
+/*
+    ficha-components.css - Estilos para os componentes internos das abas
+*/
+
+/* --- Outros Componentes --- */
+.tags {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+}
+
+.tags textarea {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: #fff;
+    padding: 8px 10px;
+}
+
+/* Roller & ataques (Aba) */
+.roller {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.roller input {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #e9eef5;
+}
+
+.roller-modes {
+    display: flex;
+    gap: 12px;
+}
+
+.roller-modes label {
+    user-select: none;
+}
+
+.attacks {
+    display: grid;
+    gap: 10px;
+}
+
+.attack-card {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    background: #191d24;
+    border: 1px solid #2b313d;
+    border-radius: 12px;
+    padding: 8px 10px;
+}
+
+.attack-card img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #333;
+}
+
+.attack-meta b {
+    display: block;
+}
+
+.attack-meta small {
+    color: var(--muted);
+}
+
+.attack-actions button {
+    margin-left: 6px;
+}
+
+.placeholder {
+    margin: 16px 0;
+    color: #9aa0a6;
+    text-align: center;
+}
+
+/* Perícias (Aba) */
+.pericias {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;    
+    padding: 12px;
+}
+
+.pericias h3 {
+    margin: 0 0 10px 0;
+}
+
+.pericia-controls {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.pericia-controls input {
+    width: 70px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: #fff;
+    padding: 6px 8px;
+}
+
+.pericias table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.pericias th,
+.pericias td {
+    padding: 8px;
+    border-bottom: 1px solid #222732;
+    text-align: center;
+}
+
+.pericias th {
+    text-align: left;
+    background: var(--panel2);
+    color: #cfd3dd;
+}
+
+.pericias td:first-child {
+    text-align: center;
+}
+
+.pericias td:nth-child(2) {
+    text-align: left;
+}
+
+.pericias input[type="number"] {
+    width: 64px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: #fff;
+    padding: 6px 8px;
+}
+
+.pericias .roll-btn {
+    border: 1px solid #3a3f49;
+    background: #22262f;
+    color: #e9eef5;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* Toast e Efeitos Especiais (Kokusen) */
+#toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    gap: 8px;
+    z-index: 50;
+}
+
+.toast {
+    background: var(--panel);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.toast .muted {
+    opacity: 0.7;
+}
+
+/* Kokusen overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 100;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay .black {
+    position: absolute;
+    inset: 0;
+    background: #000;
+}
+
+.overlay .gif-wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+}
+
+.overlay .gif-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    display: block;
+}
+
+.crit-label {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000c;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
