@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <title>Ficha – C.R.I.S style</title>
+    <title>Ficha – C.R.I.A </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/ficha-base.css">
     <link rel="stylesheet" href="css/ficha-topbar.css">
     <link rel="stylesheet" href="css/ficha-layout.css">
@@ -14,6 +15,44 @@
     <link rel="stylesheet" href="css/ficha-tabs.css">
     <link rel="stylesheet" href="css/ficha-components.css">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        /* Estilos para o funcionamento das abas */
+        .content-pane {
+            display: none;
+            padding: 1rem; 
+            /* REMOVIDO: background-color: #1f2937; para herdar o fundo principal ou usar o do container */
+            border-radius: 0.5rem;
+            height: 100%; 
+        }
+        .content-pane.active {
+            display: block;
+        }
+        /* Ajuste do placeholder para contraste sutil, mas dentro da paleta de cinzas */
+        .placeholder {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #9ca3af; /* Cor do texto mais clara */
+            font-style: italic;
+            border: 1px dashed #4b5563; /* Borda mais discreta */
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            background-color: #374151; /* bg-gray-700 (um tom de cinza escuro para o placeholder) */
+        }
+        .placeholder i {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6b7280; /* Cor do ícone */
+        }
+        /* Estilos adicionais para os cards de itens adicionados */
+        .item-card {
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .item-card:hover {
+            background-color: #4b5563; /* bg-gray-600 on hover */
+        }
+    </style>
 </head>
 <body>
 <header class="topbar">
@@ -35,15 +74,22 @@
 
 <main class="sheet">
     <aside class="left">
+        <div class="actions-group">
+            <input type="hidden" id="fichaId" value="0">
+            
+            <button class="btn ghost wide" id="btnGerenciar">
+                <i class='bx bx-list-ul'></i> Gerenciar Fichas
+            </button>
+        </div>
         <div class="id-card">
             <div class="portrait-wrap">
                 <label id ="portraitInput" class="portrait-container">
                     <div class="portrait-inner">
-                        <img src="../assets/sample-avatars.png" alt="Portrait Padrão" class="portrait-image">
+                        <img id="imagemUrl" src="../assets/sample-avatars.png" alt="Portrait Padrão" class="portrait-image">
                     </div>
                 </label>
                 <input type="file" id="fichaImage" accept="image/*" style="display: none;">
-            </div>
+                </div>
 
             <div class="id-fields">
                 <label>PERSONAGEM</label>
@@ -146,7 +192,7 @@
                     <input type="number" id="attrPRE" value="10" min="1">
                 </div>
             </div>
-            <img class="banner" src="../assets/_image.webp" alt="">
+            <img class="banner" src="../assets/" alt="">
         </div>
 
         <div class="level-line">
@@ -238,7 +284,7 @@
             </div>
         </div>
 
-<button class="btn save" id="btnSalvar"><i class='bx bx-save'></i> Salvar Ficha</button>    </aside>
+<button class="btn save" id="btnSalvar"><i class='bx bx-save'></i> Salvar Ficha</button>    </aside>
 
 
     <section class="right">
@@ -429,36 +475,94 @@
             <div class="tab-panes-container">
                 
                 <div class="content-pane active" id="pane-combate">
+                    <h3 class="text-xl font-bold text-white mb-4"><i class='bx bx-target-lock'></i> Ataques e Combate</h3>
                     <div class="combat-controls">
                         <input id="diceExpr" placeholder="Rolar dados" value="1d20">
-                        <button class="btn btn-primary" id="btnNovoAtk"><i class='bx bx-target-lock'></i> Novo Ataque</button>
+                        <button class="btn btn-primary" id="btnAddAttack"><i class='bx bx-plus'></i> Novo Ataque</button>
                     </div>
-                    <div class="attacks" id="attacksList">
-                        <div class="placeholder">Você ainda não possui ataques</div>
+                    <div class="attacks" id="attacksContainer"> 
+                        <div class="placeholder">
+                            <i class='bx bx-swords'></i>
+                            <span>Você ainda não possui ataques ou armas.</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="content-pane" id="pane-habilidades">
-                    <div class="placeholder">Sem habilidades</div>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class='bx bx-star'></i> Habilidades e Feitos</h3>
+                    <div class="flex justify-end mb-4">
+                        <button class="btn btn-primary btn-add-item" data-target="habilidades">
+                            <i class='bx bx-plus'></i> Adicionar Habilidade
+                        </button>
+                    </div>
+                    <div id="habilidadesList">
+                        <div class="placeholder" id="placeholder-habilidades">
+                            <i class='bx bx-shield-quarter'></i>
+                            <span>Sem habilidades ou distinções para exibir.</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="content-pane" id="pane-rituais">
-                    <div class="placeholder">Sem rituais (feitiços)</div>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class='bx bx-magic-wand'></i> Rituais e Técnicas Amaldiçoadas</h3>
+                    <div class="flex justify-end mb-4">
+                        <button class="btn btn-primary btn-add-item" data-target="rituais">
+                            <i class='bx bx-plus'></i> Adicionar Ritual/Técnica
+                        </button>
+                    </div>
+                    <div id="rituaisList">
+                        <div class="placeholder" id="placeholder-rituais">
+                            <i class='bx bx-bolt-circle'></i>
+                            <span>Sem rituais (feitiços) ou técnicas amaldiçoadas.</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="content-pane" id="pane-inventario">
-                    <div class="placeholder">Sem itens</div>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class='bx bx-box'></i> Inventário</h3>
+                    <div class="flex justify-end mb-4">
+                        <button class="btn btn-primary btn-add-item" data-target="inventario">
+                            <i class='bx bx-plus'></i> Adicionar Item
+                        </button>
+                    </div>
+                    <div id="inventarioList">
+                        <div class="placeholder" id="placeholder-inventario">
+                            <i class='bx bx-package'></i>
+                            <span>Sem itens ou equipamentos para exibir.</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="content-pane" id="pane-descricao">
-                    <textarea id="descricaoTxt" rows="10" placeholder="Descrição do personagem…"></textarea>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class='bx bx-file-text'></i> Descrição e História</h3>
+                    <textarea id="descricaoTxt" rows="10" placeholder="Descrição do personagem, história, personalidade, etc…"></textarea>
                 </div>
             </div>
         </div>
     </section>
 </main>
 
-<div id="toast"></div>
+<div id="addItemFormModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-gray-800 rounded-lg p-6 w-11/12 max-w-lg shadow-xl border border-gray-700">
+        <h3 id="formTitle" class="text-xl font-bold text-white mb-4">Adicionar Novo Item</h3>
+        
+        <div class="mb-4">
+            <label for="itemNome" class="block text-sm font-medium text-gray-300 mb-1">Nome</label>
+            <input type="text" id="itemNome" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white focus:ring-purple-500 focus:border-purple-500" placeholder="Ex: Expansão de Domínio / Katana Amaldiçoada">
+        </div>
+
+        <div class="mb-6">
+            <label for="itemDescricao" class="block text-sm font-medium text-gray-300 mb-1">Descrição / Efeitos</label>
+            <textarea id="itemDescricao" rows="5" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white focus:ring-purple-500 focus:border-purple-500" placeholder="Detalhes do que o item, habilidade ou ritual faz..."></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-3">
+            <button id="btnCancelAdd" class="btn ghost">Cancelar</button>
+            <button id="btnSaveItem" class="btn btn-primary">Salvar</button>
+        </div>
+    </div>
+</div>
+<div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col items-end space-y-2"></div>
 
 <div id="kokusenOverlay" class="overlay hidden">
     <div class="black"></div>
@@ -468,6 +572,268 @@
     </div>
 </div>
 
+<div id="manageFichasModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-40 flex items-center justify-center">
+    <div class="bg-gray-800 rounded-lg p-6 w-11/12 max-w-2xl shadow-xl border border-gray-600">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-white"><i class='bx bx-list-ul'></i> Fichas Salvas</h3>
+            <button id="btnCloseManageModal" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+        </div>
+        
+        <div class="max-h-96 overflow-y-auto">
+            <table class="min-w-full bg-gray-900 rounded-md">
+                <thead>
+                    <tr>
+                        <th class="px-4 py-2 text-left text-xs text-gray-400 uppercase">ID</th>
+                        <th class="px-4 py-2 text-left text-xs text-gray-400 uppercase">Personagem</th>
+                        <th class="px-4 py-2 text-left text-xs text-gray-400 uppercase">Detalhes</th>
+                        <th class="px-4 py-2 text-xs text-gray-400 uppercase">Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="fichasListBody" class="divide-y divide-gray-700 text-white">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+             <button id="btnNewFichaFromModal" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded text-sm mr-2"
+                     onclick="window.location.href = window.location.pathname;">
+                 <i class='bx bx-plus'></i> Nova Ficha
+             </button>
+            <button id="btnCloseManageModal2" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded text-sm">
+                Fechar
+            </button>
+        </div>
+    </div>
+</div>
+
 <script type="module" src="js/ficha.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabButtons = document.querySelectorAll('.content-tabs .tab-btn');
+        const contentPanes = document.querySelectorAll('.tab-panes-container .content-pane');
+        
+        // Elementos do novo formulário de adição
+        const addItemButtons = document.querySelectorAll('.btn-add-item');
+        const addItemFormModal = document.getElementById('addItemFormModal');
+        const btnCancelAdd = document.getElementById('btnCancelAdd');
+        const btnSaveItem = document.getElementById('btnSaveItem');
+        const formTitle = document.getElementById('formTitle');
+        const itemNome = document.getElementById('itemNome');
+        const itemDescricao = document.getElementById('itemDescricao');
+        let currentTargetList = ''; // Variável para rastrear onde salvar
+
+        const switchTab = (tabName) => {
+            // 1. Remove 'active' de todos os botões e painéis
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            contentPanes.forEach(pane => pane.classList.remove('active'));
+
+            // 2. Adiciona 'active' ao botão clicado
+            const activeTabButton = document.querySelector(`.content-tabs .tab-btn[data-pane="${tabName}"]`);
+            if (activeTabButton) {
+                activeTabButton.classList.add('active');
+            }
+
+            // 3. Adiciona 'active' ao painel de conteúdo correspondente
+            const activeContentPane = document.getElementById(`pane-${tabName}`);
+            if (activeContentPane) {
+                activeContentPane.classList.add('active');
+            }
+        };
+
+        // Adiciona o listener de clique para cada botão de aba
+        tabButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const tabName = event.currentTarget.dataset.pane;
+                switchTab(tabName);
+            });
+        });
+
+        // LÓGICA DO FORMULÁRIO DE ADIÇÃO (NOVO)
+        addItemButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                currentTargetList = event.currentTarget.dataset.target;
+                
+                // 1. Limpa os campos
+                itemNome.value = '';
+                itemDescricao.value = '';
+
+                // 2. Atualiza o título do modal
+                let titleMap = {
+                    'habilidades': 'Adicionar Nova Habilidade',
+                    'rituais': 'Adicionar Novo Ritual/Técnica',
+                    'inventario': 'Adicionar Novo Item'
+                };
+                formTitle.textContent = titleMap[currentTargetList] || 'Adicionar Novo Item';
+
+                // 3. Mostra o modal
+                addItemFormModal.classList.remove('hidden');
+                itemNome.focus();
+            });
+        });
+
+        // Fecha o modal ao clicar em Cancelar
+        btnCancelAdd.addEventListener('click', () => {
+            addItemFormModal.classList.add('hidden');
+        });
+
+        // Função para criar o elemento na lista
+        const createListItem = (nome, descricao, target) => {
+            const container = document.getElementById(`${target}List`);
+            const placeholder = document.getElementById(`placeholder-${target}`);
+            
+            // Remove o placeholder se estiver presente
+            if (placeholder) {
+                placeholder.remove();
+            }
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'p-3 bg-gray-700 rounded-md shadow-lg mb-3 item-card';
+            
+            let iconClass = '';
+            if (target === 'habilidades') iconClass = 'bx-star text-yellow-400';
+            else if (target === 'rituais') iconClass = 'bx-bolt-circle text-purple-400';
+            else if (target === 'inventario') iconClass = 'bx-package text-teal-400';
+
+            itemDiv.innerHTML = `
+                <div class="flex justify-between items-center cursor-pointer item-header">
+                    <div class="flex items-center space-x-2">
+                        <i class='bx ${iconClass} text-xl'></i>
+                        <span class="font-bold text-lg text-white">${nome}</span>
+                    </div>
+                    <button class="text-gray-400 hover:text-white toggle-desc-btn"><i class='bx bx-chevron-down text-2xl'></i></button>
+                </div>
+                <div class="description mt-2 text-gray-300 hidden whitespace-pre-wrap">
+                    ${descricao}
+                </div>
+            `;
+
+            // Adiciona o listener para expandir/colapsar
+            const toggleButton = itemDiv.querySelector('.toggle-desc-btn');
+            const descriptionDiv = itemDiv.querySelector('.description');
+            
+            // O clique no cabeçalho do item (div.item-header) deve expandir/colapsar
+            itemDiv.querySelector('.item-header').addEventListener('click', () => {
+                 // Usa o toggle para adicionar/remover a classe 'hidden'
+                 const isHidden = descriptionDiv.classList.toggle('hidden');
+                 
+                 // Altera o ícone com base no estado (hidden=down, visível=up)
+                 toggleButton.querySelector('i').classList.toggle('bx-chevron-down', isHidden);
+                 toggleButton.querySelector('i').classList.toggle('bx-chevron-up', !isHidden);
+            });
+            
+            // Adiciona o novo item no topo da lista (após o botão de adição)
+            const listContainer = document.getElementById(`${target}List`);
+            const addItemButtonContainer = listContainer.closest('.content-pane').querySelector('.flex.justify-end.mb-4');
+            
+            listContainer.insertBefore(itemDiv, placeholder || listContainer.firstChild);
+        };
+
+        // Salva o item
+        btnSaveItem.addEventListener('click', () => {
+            const nome = itemNome.value.trim();
+            const descricao = itemDescricao.value.trim();
+
+            if (nome === '') {
+                alert('O nome do item não pode estar vazio.');
+                return;
+            }
+
+            createListItem(nome, descricao, currentTargetList);
+
+            // Fecha o modal
+            addItemFormModal.classList.add('hidden');
+        });
+
+        // Garante que a aba 'combate' esteja ativa por padrão no carregamento
+        switchTab('combate'); 
+    });
+
+    // /Front-End/Ficha/ficha.js
+
+// --- 1. FUNÇÃO PARA OBTER O ID DA FICHA DA URL ---
+function getFichaIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    // Assumimos que o ID da ficha é passado na URL como "?id=X"
+    const fichaId = params.get('id'); 
+    
+    if (!fichaId) {
+        console.error("ID da ficha não encontrado na URL. Certifique-se de que a URL tem o formato ficha.html?id=X");
+        // Pode-se redirecionar ou exibir um erro na tela
+        return null;
+    }
+    return fichaId;
+}
+
+// REMOVIDA A CONSTANTE FIXA: const fichaId = 1;
+
+
+async function carregarHabilidades() {
+    const fichaId = getFichaIdFromUrl(); // <-- Obtém o ID dinamicamente
+    if (!fichaId) return;
+
+    const skillsContainer = document.getElementById('habilidades-container');
+    skillsContainer.innerHTML = 'Carregando...';
+
+    // 1. Busca todas as habilidades mestras disponíveis
+    const [todasSkillsResp, minhasSkillsResp] = await Promise.all([
+        // Usa o ID da ficha obtido dinamicamente
+        fetch('/api/habilidades'), 
+        fetch(`/api/fichas/${fichaId}/habilidades`) 
+    ]);
+
+    const todasSkills = await todasSkillsResp.json();
+    const minhasSkills = await minhasSkillsResp.json();
+    
+    // Converte minhasSkills para um Map/Set para consulta rápida
+    // Usa 'habilidade_id' ou 'id', dependendo do que o Back-End retorna para as habilidades do personagem.
+    const skillsDoPersonagem = new Set(minhasSkills.map(s => s.id)); 
+
+    skillsContainer.innerHTML = '';
+
+    todasSkills.forEach(skill => {
+        const possui = skillsDoPersonagem.has(skill.id);
+        
+        // Renderiza cada habilidade como um item com um checkbox
+        const item = document.createElement('div');
+        item.innerHTML = `
+            <label>
+                <input 
+                    type="checkbox" 
+                    id="skill-${skill.id}" 
+                    ${possui ? 'checked' : ''} 
+                    onchange="toggleHabilidade(${fichaId}, ${skill.id}, this.checked)"
+                >
+                <strong>${skill.nome}</strong>: ${skill.descricao}
+            </label>
+            <br>
+        `;
+        skillsContainer.appendChild(item);
+    });
+}
+
+// 2. Função de toggle (chamada pelo onchange)
+// Não precisa mudar, pois ela já recebe o fichaId como argumento da chamada onchange
+async function toggleHabilidade(fichaId, habilidadeId, isChecked) {
+    if (isChecked) {
+        // Criar a relação N:M (POST)
+        await fetch(`/api/fichas/${fichaId}/habilidades`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ habilidade_id: habilidadeId, nivel: 1 })
+        });
+    } else {
+        // Deletar a relação N:M (DELETE)
+        await fetch(`/api/fichas/${fichaId}/habilidades/${habilidadeId}`, {
+            method: 'DELETE'
+        });
+    }
+    console.log(`Ficha ${fichaId}: Habilidade ${habilidadeId} alternada para ${isChecked ? 'possuída' : 'removida'}.`);
+}
+
+// --- CHAMADA PRINCIPAL ---
+// Você deve chamar esta função quando a página for carregada ou a aba for ativada
+// document.addEventListener('DOMContentLoaded', carregarHabilidades);
+</script>
 </body>
 </html>

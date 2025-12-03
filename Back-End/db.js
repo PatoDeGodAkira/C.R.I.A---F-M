@@ -2,6 +2,7 @@
 
 // Usamos 'mysql2/promise' para trabalhar com async/await e Pools de Conexão
 const mysql = require('mysql2/promise');
+const config = require('./config');
 
 // --- Configuração do Pool de Conexões ---
 // O Pool é a melhor prática para gerenciar múltiplas conexões no servidor web

@@ -1,0 +1,215 @@
+-- =======================================================
+-- INICIALIZAÇÃO DO BANCO DE DADOS: RPG_DATABASE
+-- =======================================================
+DROP DATABASE IF EXISTS rpg_database;
+CREATE DATABASE IF NOT EXISTS rpg_database;
+USE rpg_database;
+
+-- =======================================================
+-- 1. TABELAS PRIMÁRIAS (Sem Chaves Estrangeiras de outras tabelas)
+-- =======================================================
+
+-- 1.1 USERS (Usuários) - Tabela Mestra
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE, 
+    senha VARCHAR(255) NOT NULL, 
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 1.2 HABILIDADES - Tabela Mestra de Catálogo
+CREATE TABLE Habilidades (
+    id INT AUTO_INCREMENT PRIMARY 
+    KEY,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT
+);
+
+-- 1.3 ITENS - Tabela Mestra de Catálogo
+CREATE TABLE itens (
+    item_id INT AUTO_INCREMENT PRIMARY KEY,
+    
+    nome_item VARCHAR(100) NOT NULL,
+    tipo_item ENUM('arma', 'armadura', 'consumivel', 'mochila', 'paranormal', 'outro') NOT NULL,
+    
+    descricao TEXT,
+    efeito_mecanico VARCHAR(255), 
+    peso DECIMAL(5, 2) DEFAULT 0.0,
+    custo INT DEFAULT 0,
+    
+    requisito_nivel INT DEFAULT 0,
+    requisito_atributo VARCHAR(50) 
+);
+
+-- =======================================================
+-- 2. TABELAS DE SEGUNDO NÍVEL (Chaves Estrangeiras para USERS)
+-- =======================================================
+
+-- 2.1 FICHAS (Personagens)
+CREATE TABLE fichas (
+    ficha_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    
+    -- Informações de Identificação
+    nome_jogador VARCHAR(100), 
+    nome_personagem VARCHAR(100) NOT NULL,
+    nivel INT DEFAULT 1,
+    
+    -- Classes e Origens
+    classe VARCHAR(50),
+    multiclase VARCHAR(100), 
+    origem VARCHAR(50),
+    origem_outro VARCHAR(100),
+    origem_herdado VARCHAR(50),
+    herdado_outro VARCHAR(100),
+    
+    -- Atributos Principais
+    FORCA INT DEFAULT 10,
+    DESTREZA INT DEFAULT 10,
+    COST INT DEFAULT 10, 
+    INTELIGENCIA INT DEFAULT 10,
+    PRESENCA INT DEFAULT 10,
+    
+    -- Vidas/Recursos/Defesas
+    PV_MAX INT DEFAULT 10,
+    PV_ATUAL INT DEFAULT 10,
+    SAN_MAX INT DEFAULT 10,
+    SAN_ATUAL INT DEFAULT 10,
+    PE_MAX INT DEFAULT 0, 
+    PE_ATUAL INT DEFAULT 0,
+    MOVIMENTO INT DEFAULT 9,
+    CA_OUTROS INT DEFAULT 0, 
+    
+    -- Detalhes/História
+    historia TEXT, 
+    link_foto TEXT,
+    protecao TEXT,
+    resistencias TEXT,
+    proficiencias TEXT,
+    
+    -- Extras Personalizados
+    extra_nome VARCHAR(100),
+    extra_valor VARCHAR(100),
+
+    -- Datas
+    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Chave Estrangeira
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 2.2 CAMPANHAS
+CREATE TABLE campanhas (
+    campanha_id INT AUTO_INCREMENT PRIMARY KEY,
+    
+    mestre_user_id INT NOT NULL, -- Quem está mestrando
+    
+    nome_campanha VARCHAR(255) NOT NULL,
+    descricao TEXT,
+    
+    status_campanha ENUM('ativa', 'pausada', 'finalizada') DEFAULT 'ativa',
+    link_convite VARCHAR(100) UNIQUE, 
+    
+    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    data_ultima_sessao DATETIME,
+    
+    FOREIGN KEY (mestre_user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- =======================================================
+-- 3. TABELAS DE RELACIONAMENTO 1:N E N:N (Chaves Estrangeiras para FICHAS, HABILIDADES e ITENS)
+-- =======================================================
+
+-- 3.1 1:N - FICHAS_ATAQUES (Ataques por Ficha)
+CREATE TABLE fichas_ataques (
+    ataque_id INT AUTO_INCREMENT PRIMARY KEY,
+    ficha_id INT NOT NULL, 
+    
+    nome_ataque VARCHAR(100) NOT NULL,
+    tipo_ataque VARCHAR(50),
+    dano VARCHAR(100),
+    bonus VARCHAR(10),
+    critico VARCHAR(20),
+    
+    FOREIGN KEY (ficha_id) REFERENCES fichas(ficha_id) 
+        ON DELETE CASCADE
+);
+
+-- 3.2 1:N - FICHAS_PERICIAS (Perícias por Ficha)
+CREATE TABLE fichas_pericias (
+    pericia_id INT AUTO_INCREMENT PRIMARY KEY,
+    ficha_id INT NOT NULL,
+
+    nome_pericia VARCHAR(50) NOT NULL,
+    treinado BOOLEAN DEFAULT FALSE,
+    outros_bonus INT DEFAULT 0,
+    
+    UNIQUE KEY (ficha_id, nome_pericia), 
+    
+    FOREIGN KEY (ficha_id) REFERENCES fichas(ficha_id) 
+        ON DELETE CASCADE
+);
+
+-- 3.3 N:N - PERSONAGEM_HABILIDADES (Relação Fichas <-> Habilidades)
+CREATE TABLE Personagem_Habilidades (
+    ficha_id INT NOT NULL, 
+    habilidade_id INT NOT NULL,
+    nivel INT DEFAULT 1, 
+    
+    PRIMARY KEY (ficha_id, habilidade_id),
+    
+    FOREIGN KEY (ficha_id) REFERENCES fichas(ficha_id) ON DELETE CASCADE,
+    FOREIGN KEY (habilidade_id) REFERENCES Habilidades(id) ON DELETE CASCADE
+);
+
+-- 3.4 N:N - FICHAS_INVENTARIO (Relação Fichas <-> Itens)
+CREATE TABLE fichas_inventario (
+    ficha_id INT NOT NULL,
+    item_id INT NOT NULL,
+    
+    quantidade INT DEFAULT 1,
+    equipado BOOLEAN DEFAULT FALSE,
+    
+    PRIMARY KEY (ficha_id, item_id),
+    
+    FOREIGN KEY (ficha_id) REFERENCES fichas(ficha_id) ON DELETE CASCADE,
+    FOREIGN KEY (item_id) REFERENCES itens(item_id) ON DELETE CASCADE
+);
+
+-- 3.5 N:N - CAMPANHAS_PERSONAGENS (Relação Campanhas <-> Fichas)
+CREATE TABLE campanhas_personagens (
+    campanha_id INT NOT NULL,
+    ficha_id INT NOT NULL,
+    
+    papel_personagem ENUM('jogador', 'npc', 'congelado') DEFAULT 'jogador',
+    
+    data_entrada DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    PRIMARY KEY (campanha_id, ficha_id),
+    
+    FOREIGN KEY (campanha_id) REFERENCES campanhas(campanha_id) ON DELETE CASCADE,
+    FOREIGN KEY (ficha_id) REFERENCES fichas(ficha_id) ON DELETE CASCADE
+);
+
+-- =======================================================
+-- 4. DADOS INICIAIS (Catálogos)
+-- =======================================================
+
+-- Inserção das 3 habilidades mestras
+INSERT INTO Habilidades (nome, descricao) VALUES
+('Vigor', 'A capacidade de resistir a danos físicos e exaustão.'),
+('Pontaria', 'A precisão do personagem em ataques à distância.'),
+('Persuasão', 'A habilidade de convencer outros com palavras.');
+
+-- =======================================================
+-- 5. COMANDOS DE CONSULTA RÁPIDA (Debugging)
+-- =======================================================
+
+SHOW TABLES;
+
+SELECT * FROM users;
+SELECT * FROM fichas;
+SELECT * FROM campanhas;
+SELECT * FROM Habilidades;
+SELECT * FROM itens;

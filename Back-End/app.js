@@ -1,4 +1,4 @@
-// /backend/app.js
+// /backend/app.js (Modificado para remover a proteção da rota /api/fichas)
 
 // Importa os módulos essenciais
 const express = require('express');
@@ -17,18 +17,37 @@ const PORT = 3001;
 
 app.use(cors()); // Middleware: Permite requisições de outras origens
 app.use(express.json()); // Middleware: Transforma o corpo das req em JSON
+// ⚠️ ESSENCIAL: Adicionar middleware para lidar com formulários URL-encoded
+app.use(express.urlencoded({ extended: true })); 
 
 // Serve arquivos estáticos da pasta Front-End
 // Permite que arquivos como CSS, JS e imagens sejam acessados
 app.use(express.static(path.join(__dirname, '..', 'Front-End'))); 
 
-// --- Configuração das Rotas da API ---
-// Todas as rotas definidas em fichaRoutes serão prefixadas com /api/fichas
-app.use('/api/fichas', fichaRoutes); // Rota de Fichas
-app.use('/api/auth', authRoutes);     // Rota de Autenticação
+// As rotas de fichas AGORA são públicas (sem middleware de autenticação):
+// A rota base /api/fichas chama diretamente as rotas definidas em fichaRoutes.js
+app.use('/api/fichas', fichaRoutes);
+
+// 🔑 Rota de Autenticação (Aqui deve estar o POST de cadastro/login)
+app.use('/api/auth', authRoutes);
+
+
+// --- Rota de Cadastro/Login POST (Lida com o 'Cannot POST /') ---
+// ⚠️ Esta rota é um paliativo se o seu formulário estiver POSTando para '/',
+// mas a lógica real deve estar em authRoutes.js. 
+// Se o seu formulário HTML de cadastro está postando para a raiz ('/'), 
+// você precisa garantir que o authRoutes seja executado para a rota /auth/register.
+// O ideal é configurar o formulário para POSTar diretamente para /api/auth/register.
+app.post('/', (req, res) => {
+    // Redireciona a requisição POST da raiz para a rota de autenticação
+    // Isso é uma forma de garantir que o erro 'Cannot POST /' não ocorra
+    // se o formulário do Front-End não tiver a action correta.
+    // O authRoutes precisará processar o login ou cadastro.
+    // ⚠️ ATENÇÃO: Verifique a rota correta de cadastro no seu authRoutes.js e ajuste a action do seu formulário HTML.
+    res.redirect(307, '/api/auth/register'); 
+});
 
 // --- Rotas de Páginas (Views) ---
-// Mantenha as rotas de página organizadas no final
 
 // A rota raiz (http://localhost:3000) vai pro login
 app.get('/', (req, res) => {

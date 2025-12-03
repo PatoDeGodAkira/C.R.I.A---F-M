@@ -1,36 +1,56 @@
 // Front-End/js/api.js
+// Este arquivo lida com todas as chamadas à API do Back-End.
 
 const API_BASE_URL = 'http://localhost:3001/api';
 
+// ⚠️ CONFIGURAÇÃO DE BYPASS DE AUTENTICAÇÃO (Modo Desenvolvedor)
+// Mantenha IS_DEBUG_MODE como true para ignorar o login e usar o token fixo.
+// MUDE para FALSE quando o sistema de login estiver funcionando.
+const IS_DEBUG_MODE = false; 
+
+// Token fixo que DEVE ser o mesmo definido no authController.js do Back-End.
+const DEBUG_TOKEN = "DEBUG_TOKEN_FIXO_PARA_DESENVOLVIMENTO_12345"; 
+
 /**
- * 💡 NOVO MÉTODO: Função que busca o token JWT no localStorage.
- * O Front-End deve salvar o token no login/registro assim: 
- * localStorage.setItem('jwt_token', data.token);
+ * Retorna os cabeçalhos de autenticação, priorizando o token de debug se o modo estiver ativo.
+ * @returns {Object} Os cabeçalhos HTTP necessários.
  */
 const getAuthHeaders = () => {
+    // 1. Prioridade: Modo Debug (Envia o cabeçalho customizado)
+    if (IS_DEBUG_MODE) {
+        console.warn('⚠️ Modo DEBUG ativo. Usando token fixo de bypass. O userId no Back-End será fixado em 1.');
+        return {
+            'Content-Type': 'application/json',
+            // Envia o token fixo no cabeçalho customizado que o Middleware do Back-End reconhece
+            'X-Debug-Bypass-Token': DEBUG_TOKEN
+        };
+    }
+
+    // 2. Modo Normal (Envia o token JWT do localStorage)
     const token = localStorage.getItem('jwt_token');
     if (token) {
         return {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}` // ANEXA O TOKEN AQUI
+            'Authorization': `Bearer ${token}` 
         };
     }
-    return {
-        'Content-Type': 'application/json'
-    };
+    
+    // 3. Sem autenticação
+    return { 'Content-Type': 'application/json' };
 };
 
 /**
- * Função genérica para realizar chamadas API.
- * @param {string} endpoint - O caminho da API (ex: '/fichas' ou '/auth/login').
- * @param {string} method - O método HTTP (GET, POST, PUT, DELETE).
- * @param {object} data - Dados a serem enviados no corpo da requisição (POST/PUT).
- * @param {boolean} requiresAuth - Indica se deve adicionar o cabeçalho de autenticação.
+ * Função genérica para fazer chamadas à API.
+ * @param {string} endpoint - O caminho da rota (ex: '/fichas').
+ * @param {string} method - O método HTTP (ex: 'GET', 'POST').
+ * @param {Object} data - O corpo da requisição (para POST/PUT).
+ * @param {boolean} requiresAuth - Se a rota exige autenticação (padrão true).
+ * @returns {Promise<Object>} Os dados retornados da API.
  */
 export const apiFetch = async (endpoint, method = 'GET', data = null, requiresAuth = true) => {
     const url = `${API_BASE_URL}${endpoint}`;
     
-    // Escolhe os headers com ou sem autenticação
+    // Configura os headers de autenticação se necessário
     const headers = requiresAuth ? getAuthHeaders() : { 'Content-Type': 'application/json' };
 
     const config = {
@@ -42,96 +62,85 @@ export const apiFetch = async (endpoint, method = 'GET', data = null, requiresAu
     try {
         const response = await fetch(url, config);
 
-        // Se a resposta for 401 ou 403, forçar logout/redirecionar (opcional, mas bom)
         if (response.status === 401 || response.status === 403) {
-            console.error('🚫 Autenticação Falhou ou Token Inválido/Expirado.');
-            // Implemente aqui o redirecionamento para o login, se necessário
-            // window.location.href = '/login.html';
+            console.error('🚫 Autenticação Falhou. Token inválido/expirado.');
+            
+            // Em modo DEBUG, não redireciona para evitar loops.
+            if (!IS_DEBUG_MODE) {
+                window.location.href = '/Login/login.html'; 
+            }
+            throw new Error('Sessão expirada ou não autorizada. Verifique se o modo DEBUG está ativado ou se o token real é válido.');
         }
 
         if (!response.ok) {
-            // Tenta ler o corpo da resposta para obter o erro detalhado do servidor
+            // Tenta ler o corpo da resposta para obter mais detalhes do erro
             const errorBody = await response.json().catch(() => ({ 
                 error: `Erro do servidor (${response.status})`, 
-                details: 'Resposta não é um JSON válido.' 
+                details: 'Resposta não é um JSON válido ou servidor retornou HTML.' 
             }));
             
-            // Lança um erro personalizado com os detalhes do servidor
-            throw new Error(`Erro do servidor (${response.status}): ${errorBody.details || errorBody.error}`);
+            throw new Error(`Erro do servidor (${response.status}): ${errorBody.details || errorBody.error || response.statusText}`);
         }
 
-        // Se o método for DELETE e não houver conteúdo, retorna sucesso sem tentar JSON
-        if (method === 'DELETE' && response.status === 204) {
-            return { message: 'Deletado com sucesso' };
-        }
-        
-        // Tenta retornar o JSON da resposta. Retorna um objeto vazio se a resposta for 204 (No Content)
         const text = await response.text();
-        return text ? JSON.parse(text) : {};
+        // A API pode retornar 204 (No Content) em DELETE ou PUT.
+        return text ? JSON.parse(text) : {}; 
 
     } catch (error) {
         console.error(`Erro na chamada API (${method} ${endpoint}):`, error);
-        // Garante que a exceção seja propagada para o código de chamada (ex: saveFicha)
         throw error;
     }
 };
 
 // ===============================================
-// Funções de Ficha - USAM requiresAuth = true
+// Funções de Ficha Específicas
 // ===============================================
 
-/**
- * Salva ou atualiza uma ficha.
- * @param {object} fichaData - Dados da ficha.
- */
 export const saveFicha = async (fichaData) => {
-    console.log('Dados da Ficha Coletados:', fichaData);
-    if (fichaData.id && fichaData.id !== 0) {
-        // UPDATE (PUT)
-        const endpoint = `/fichas/${fichaData.id}`;
-        console.log('API CHAMADA: PUT', endpoint);
-        return apiFetch(endpoint, 'PUT', fichaData);
+    // Cria uma cópia dos dados para não modificar o objeto original
+    const dataToSend = { ...fichaData };
+
+    if (dataToSend.id && dataToSend.id !== 0) {
+        const fichaId = dataToSend.id;
+        delete dataToSend.id; // Remove o ID do corpo (já está na URL)
+
+        // Atualiza (PUT)
+        return apiFetch(`/fichas/${fichaId}`, 'PUT', dataToSend);
     } else {
-        // CREATE (POST)
-        const endpoint = '/fichas';
-        console.log('API CHAMADA: POST', endpoint);
-        return apiFetch(endpoint, 'POST', fichaData);
+        // Cria (POST)
+        // Garante que o ID não está no corpo se for POST (apenas por segurança)
+        delete dataToSend.id; 
+        return apiFetch('/fichas', 'POST', dataToSend);
     }
 };
 
 /**
- * ✅ FUNÇÃO CHAVE: Lista todas as fichas do usuário logado.
+ * Lista todas as fichas do usuário logado (protegida por autenticação).
+ * No modo debug, o middleware do back-end ignora a autenticação.
  */
 export const listAllFichas = () => {
-    console.log('API CHAMADA: GET /fichas (Listagem)');
-    // Deve usar requiresAuth=true para pegar apenas as fichas do usuário
+    // Por conta do back-end ter tornado essa rota pública, podemos usar requiresAuth = false 
+    // ou manter true e confiar que o middleware vai ignorar no modo debug. 
+    // Vamos manter TRUE para rotas que DEVERIAM ser privadas no futuro.
     return apiFetch('/fichas', 'GET', null, true); 
 };
 
-/**
- * Carrega uma ficha específica.
- */
 export const loadFicha = (fichaId) => {
-    console.log(`API CHAMADA: GET /fichas/${fichaId}`);
     return apiFetch(`/fichas/${fichaId}`, 'GET');
 };
 
-/**
- * Deleta uma ficha.
- */
 export const deleteFicha = (fichaId) => {
-    console.log(`API CHAMADA: DELETE /fichas/${fichaId}`);
     return apiFetch(`/fichas/${fichaId}`, 'DELETE');
 };
 
 // ===============================================
-// Funções de Autenticação - USAM requiresAuth = false
+// Funções de Autenticação (Não exigem autenticação)
 // ===============================================
 
-export const registerUser = (data) => {
-    return apiFetch('/auth/register', 'POST', data, false); // Não requer auth
+export const registerUser = (userData) => {
+    return apiFetch('/auth/register', 'POST', userData, false);
 };
 
-export const loginUser = (data) => {
-    return apiFetch('/auth/login', 'POST', data, false); // Não requer auth
+export const loginUser = (loginData) => {
+    return apiFetch('/auth/login', 'POST', loginData, false);
 };

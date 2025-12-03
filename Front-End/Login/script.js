@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerBtn = document.querySelector('.register-btn');
     const loginBtn = document.querySelector('.login-btn');
 
-    // --- Lógica de Toggle (Já Existente, Agora Unificada) ---
+    // --- Lógica de Toggle (Já Existente) ---
     registerBtn.addEventListener('click', () => {
         container.classList.add('active');
     });
@@ -46,20 +46,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     console.log('Registro bem-sucedido!', data);
                     
-                    // 🔑 CORREÇÃO CRÍTICA: Salva o token JWT após o registro
-                    if (data.token) {
-                        localStorage.setItem('jwt_token', data.token);
-                    }
+                    // Não salvamos o token aqui, pois o usuário fará o login a seguir.
+                    // Caso o login esteja na mesma página (toggle), basta remover a classe 'active'.
 
-                    // O backend envia 'redirectTo: /inicio' no sucesso do registro
-                    if (data.redirectTo) {
-                        window.location.href = data.redirectTo; 
-                    } else {
-                         // Se não tiver redirectTo, vai para a página de lista de fichas
-                         window.location.href = '/list.html';
-                    }
+                    // 🎯 NOVO FLUXO: Redireciona para a tela de Login
+                    alert('Cadastro realizado com sucesso! Faça login para continuar.');
+                    
+                    // Se a tela de login é a raiz do seu app ou a página /
+                    // window.location.href = '/'; 
+                    
+                    // Se a tela de login for o painel dentro da mesma página (toggle):
+                    container.classList.remove('active');
+                    
                 } else {
-                    alert(`Erro no registro: ${data.message || 'Tente novamente.'}`);
+                    alert(`Erro no registro: ${data.error || data.message || 'Tente novamente.'}`);
                     console.error('Erro de registro:', data);
                 }
 
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- LÓGICA DE LOGIN ---
+    // --- LÓGICA DE LOGIN (Mantida para fins de contexto) ---
     if (loginForm) {
         loginForm.addEventListener('submit', async (event) => {
             event.preventDefault(); // Impede o envio tradicional
@@ -96,16 +96,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     console.log('Login bem-sucedido!', data);
                     
-                    // 🔑 CORREÇÃO CRÍTICA: Salva o token JWT após o login
+                    // 1. Salvar ID do Usuário
+                    const userId = data.userId || data.id; 
+                    if (userId) {
+                        localStorage.setItem('userId', userId);
+                        console.log("UserID salvo:", userId);
+                    }
+                    
+                    // 2. Salvar o token JWT
                     if (data.token) {
                         localStorage.setItem('jwt_token', data.token);
                     }
 
-                    // Sucesso no login: Redirecionar para /inicio (ou list.html)
-                    window.location.href = '/list.html'; 
+                    // 🎯 Login bem-sucedido: Redirecionar para /inicio
+                    window.location.href = '/inicio'; 
+                    
                 } else {
                     // Erro (Ex: 401 - Email ou senha incorretos)
-                    alert(`Falha no Login: ${data.message || 'Email ou senha incorretos.'}`);
+                    alert(`Falha no Login: ${data.error || data.message || 'Email ou senha incorretos.'}`);
                     console.error('Erro de Login:', data);
                 }
 
